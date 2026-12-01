@@ -7,7 +7,7 @@
 | Versão | 1.2 |
 | Componente | CRC Ingestion Service |
 | Natureza | Prova de conceito interna |
-| Status | Escopo funcional fechado; CRC-01 validada localmente; push direto para `main` pendente, sem PR por instrução do usuário |
+| Status | CRC-01 implementada, validada e enviada para `main` no commit `4038bb6`, sem PR por instrução do usuário |
 | Banco | PostgreSQL local |
 | Origem Git | `https://github.com/IACasteloBranco/CRC.git` |
 

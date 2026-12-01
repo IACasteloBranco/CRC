@@ -12,7 +12,7 @@ Roadmap da POC da CRC. Cada fase deve terminar com um resultado executável e ev
 - [x] PostgreSQL local iniciado; migração, seed e testes locais verificados.
 - [x] Instalação local com banco vazio verificada.
 - [x] Commit `6bef07a` criado na branch `crc-01-foundation`.
-- [ ] Enviar a implementação diretamente para `main`.
+- [x] Commit `4038bb6` enviado diretamente para `main`, sem PR por instrução do usuário.
 
 ## Dependências entre fases
 
@@ -45,11 +45,11 @@ Trabalhe em uma fase por vez. Não comece a fase seguinte sem uma nova ordem exp
 8. Faça commit na branch da fase, envie-a ao GitHub e abra um PR para `main` com o ID da fase no título.
 9. Depois que o PR for integrado, marque a fase como concluída e registre o link do PR abaixo. Pare e aguarde a ordem para iniciar outra fase.
 
-**Exceção da CRC-01:** o usuário instruiu o envio direto para `main`, sem PR. Essa instrução substitui os passos 8 e 9 somente nesta fase. O push direto ainda está pendente.
+**Exceção da CRC-01:** o usuário instruiu o envio direto para `main`, sem PR. Essa instrução substituiu os passos 8 e 9 somente nesta fase.
 
 | Fase | Testes aprovados | Branch enviada | PR integrado | Documentação atualizada | Estado |
 | --- | --- | --- | --- | --- | --- |
-| CRC-01 | Unitários e integração aprovados | `crc-01-foundation` enviada | Sem PR por instrução do usuário; push direto pendente | Atualizada, revisão concluída | Implementação concluída; envio a `main` pendente |
+| CRC-01 | Unitários e integração aprovados | `crc-01-foundation` enviada; commit `4038bb6` em `main` | Sem PR por instrução do usuário | Atualizada, revisão concluída | Concluída |
 | CRC-02 | — | — | — | — | Não iniciada |
 | CRC-03 | — | — | — | — | Não iniciada |
 | CRC-04 | — | — | — | — | Não iniciada |
@@ -64,7 +64,7 @@ Registre decisões que afetem outras fases, dados, segurança ou operação como
 
 ### CRC-01. Fundação local
 
-**Status:** Implementação e validação local concluídas; push direto para `main` pendente<br>
+**Status:** Implementação e validação concluídas; commit `4038bb6` enviado para `main` sem PR, por instrução do usuário<br>
 **Dependências:** Nenhuma<br>
 **Entrega GitHub:** Direto para `main`, sem PR, por instrução do usuário
 
@@ -82,7 +82,7 @@ Registre decisões que afetem outras fases, dados, segurança ou operação como
 - [x] Subir PostgreSQL, aplicar migração e seed e verificar o fluxo local com banco vazio.
 - [x] Executar `npm run test:db` com PostgreSQL ativo.
 - [x] Validar login, recuperação de senha, redefinição e acesso ao tenant local.
-- [ ] Enviar o commit da fase diretamente para `main`, sem PR.
+- [x] Enviar o commit da fase diretamente para `main`, sem PR.
 
 **Verificações executadas:** `docker compose up -d postgres mailpit` iniciou os serviços e ambos ficaram saudáveis. `npm run db:migrate -- --name crc_foundation` aplicou a migração `20261130183000_crc_foundation`; uma segunda execução informou que o schema estava sincronizado. `npm run db:seed` passou duas vezes. `npm run test:db` passou com 2 testes. `npm test` passou com 4 testes. Também passaram `npm run db:generate`, `npm exec prisma validate`, `npm run typecheck`, `npm run lint`, `npm audit --omit=dev` (0 vulnerabilidades) e `npm run build`.
 
