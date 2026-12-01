@@ -4,14 +4,15 @@ Roadmap da POC da CRC. Cada fase deve terminar com um resultado executável e ev
 
 ## Estado atual
 
-- [x] Repositório Git inicializado e branch `crc-01-foundation` criada.
+- [x] Repositório Git inicializado, `main` enviada e branch `crc-01-foundation` enviada.
 - [x] `origin` configurado para `https://github.com/IACasteloBranco/CRC.git`.
 - [x] Escopo funcional registrado em [`docs/CRC-Fase-1.md`](docs/CRC-Fase-1.md).
 - [x] Pasta de ADRs e decisões iniciais registradas em [`docs/adr/`](docs/adr/README.md).
 - [x] Fundação de aplicação, autenticação e tenant implementada na branch `crc-01-foundation`.
 - [x] PostgreSQL local iniciado; migração, seed e testes locais verificados.
-- [x] Instalação local com banco vazio verificada; aceite da fase aguarda entrega no GitHub.
-- [ ] Primeiro commit ainda não criado.
+- [x] Instalação local com banco vazio verificada.
+- [x] Commit `6bef07a` criado na branch `crc-01-foundation`.
+- [ ] Enviar a implementação diretamente para `main`.
 
 ## Dependências entre fases
 
@@ -44,9 +45,11 @@ Trabalhe em uma fase por vez. Não comece a fase seguinte sem uma nova ordem exp
 8. Faça commit na branch da fase, envie-a ao GitHub e abra um PR para `main` com o ID da fase no título.
 9. Depois que o PR for integrado, marque a fase como concluída e registre o link do PR abaixo. Pare e aguarde a ordem para iniciar outra fase.
 
+**Exceção da CRC-01:** o usuário instruiu o envio direto para `main`, sem PR. Essa instrução substitui os passos 8 e 9 somente nesta fase. O push direto ainda está pendente.
+
 | Fase | Testes aprovados | Branch enviada | PR integrado | Documentação atualizada | Estado |
 | --- | --- | --- | --- | --- | --- |
-| CRC-01 | Unitários e integração aprovados | Não enviada | Não integrado | Atualizada, revisão concluída | Implementada localmente; entrega GitHub pendente |
+| CRC-01 | Unitários e integração aprovados | `crc-01-foundation` enviada | Sem PR por instrução do usuário; push direto pendente | Atualizada, revisão concluída | Implementação concluída; envio a `main` pendente |
 | CRC-02 | — | — | — | — | Não iniciada |
 | CRC-03 | — | — | — | — | Não iniciada |
 | CRC-04 | — | — | — | — | Não iniciada |
@@ -61,9 +64,9 @@ Registre decisões que afetem outras fases, dados, segurança ou operação como
 
 ### CRC-01. Fundação local
 
-**Status:** Implementação e validação local concluídas; entrega no GitHub pendente<br>
+**Status:** Implementação e validação local concluídas; push direto para `main` pendente<br>
 **Dependências:** Nenhuma<br>
-**PR de referência:** CRC-01
+**Entrega GitHub:** Direto para `main`, sem PR, por instrução do usuário
 
 **Entrega:** Aplicação local executável, PostgreSQL, autenticação interna e isolamento por tenant.
 
@@ -79,7 +82,7 @@ Registre decisões que afetem outras fases, dados, segurança ou operação como
 - [x] Subir PostgreSQL, aplicar migração e seed e verificar o fluxo local com banco vazio.
 - [x] Executar `npm run test:db` com PostgreSQL ativo.
 - [x] Validar login, recuperação de senha, redefinição e acesso ao tenant local.
-- [ ] Enviar a branch e abrir PR para `main`.
+- [ ] Enviar o commit da fase diretamente para `main`, sem PR.
 
 **Verificações executadas:** `docker compose up -d postgres mailpit` iniciou os serviços e ambos ficaram saudáveis. `npm run db:migrate -- --name crc_foundation` aplicou a migração `20261130183000_crc_foundation`; uma segunda execução informou que o schema estava sincronizado. `npm run db:seed` passou duas vezes. `npm run test:db` passou com 2 testes. `npm test` passou com 4 testes. Também passaram `npm run db:generate`, `npm exec prisma validate`, `npm run typecheck`, `npm run lint`, `npm audit --omit=dev` (0 vulnerabilidades) e `npm run build`.
 
@@ -87,7 +90,7 @@ O teste HTTP confirmou que o login funciona com o usuário provisionado, `/inici
 
 **Concluir quando:** uma instalação limpa sobe a aplicação e o banco; um usuário interno entra; requisições sem sessão são bloqueadas; consultas usam a associação do usuário ao tenant.
 
-**Verificação:** iniciar do zero seguindo o README; autenticar; tentar ler dados sem sessão e com um tenant sem associação. Registrar comandos e resultados no PR.
+**Verificação:** iniciar do zero seguindo o README; autenticar; tentar ler dados sem sessão e com um tenant sem associação. Os resultados locais estão registrados nesta seção.
 
 ### CRC-02. Prova de integração com a Meta
 
